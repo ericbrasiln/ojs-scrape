@@ -5,6 +5,7 @@ from __future__ import annotations
 import logging
 import re
 import time
+import warnings
 import xml.etree.ElementTree as ET
 from collections.abc import Iterator, Mapping
 
@@ -44,13 +45,22 @@ class OAIPMHParseError(Exception):
 class OAIPMHClient:
     """Cliente para o protocolo OAI-PMH."""
 
-    def __init__(self, base_url: str, delay: float = 1.0, timeout: float = 30.0):
+    def __init__(
+        self,
+        base_url: str,
+        delay: float = 1.0,
+        timeout: float = 30.0,
+        verify_ssl: bool = True,
+    ):
         """Cria um cliente OAI-PMH.
 
         Args:
             base_url: URL base do periódico OJS ou URL direta do endpoint `/oai`.
             delay: intervalo mínimo entre requisições ao mesmo servidor.
             timeout: timeout de rede em segundos.
+            verify_ssl: se False, desabilita verificação de certificados SSL.
+                Necessário para servidores OJS com certificados expirados,
+                self-signed ou com cadeia incompleta. Padrão: True.
         """
         normalized = base_url.rstrip("/").removesuffix("/index")
         if normalized.endswith("/oai"):
@@ -62,10 +72,25 @@ class OAIPMHClient:
 
         self.delay = max(delay, 0.0)
         self.timeout = timeout
+        self.verify_ssl = verify_ssl
         self.session = requests.Session()
         self.session.headers["User-Agent"] = USER_AGENT
         self._journal: OJSJournal | None = None
         self._last_request_at = 0.0
+
+        if not verify_ssl:
+            warnings.warn(
+                "SSL certificate verification disabled — data integrity cannot be guaranteed.",
+                stacklevel=2,
+            )
+            # Suppress repetitive urllib3 InsecureRequestWarning — we already
+            # emit our own warning in the constructor.
+            try:
+                from urllib3.exceptions import InsecureRequestWarning
+
+                warnings.filterwarnings("ignore", category=InsecureRequestWarning)
+            except ImportError:
+                pass
 
     def __enter__(self) -> OAIPMHClient:
         return self
@@ -80,7 +105,9 @@ class OAIPMHClient:
     def _request(self, params: Mapping[str, str]) -> ET.Element:
         """Faz uma requisição OAI-PMH e retorna o elemento raiz do XML."""
         self._wait_rate_limit()
-        response = self.session.get(self.oai_url, params=params, timeout=self.timeout)
+        response = self.session.get(
+            self.oai_url, params=params, timeout=self.timeout, verify=self.verify_ssl
+        )
         response.raise_for_status()
         self._last_request_at = time.monotonic()
 
@@ -266,12 +293,24 @@ def _record_params(
 ) -> dict[str, str]:
     params = {"verb": verb, "metadataPrefix": metadata_prefix}
     if from_date:
-        params["from"] = from_date
+        params["from"] = _normalize_oai_date(from_date, is_until=False)
     if until_date:
-        params["until"] = until_date
+        params["until"] = _normalize_oai_date(until_date, is_until=True)
     if set_spec:
         params["set"] = set_spec
     return params
+
+
+def _normalize_oai_date(date_str: str, *, is_until: bool = False) -> str:
+    """Converte YYYY para YYYY-01-01 (from) ou YYYY-12-31 (until).
+
+    Muitos endpoints OAI-PMH exigem formato YYYY-MM-DD e rejeitam YYYY com
+    ``badArgument``. Esta função expande anos de 4 dígitos para o formato
+    completo. Outros formatos (YYYY-MM-DD, YYYY-MM) passam inalterados.
+    """
+    if date_str and len(date_str) == 4 and date_str.isdigit():
+        return f"{date_str}-12-31" if is_until else f"{date_str}-01-01"
+    return date_str
 
 
 def _parse_xml_content(content: bytes, source_url: str) -> ET.Element:

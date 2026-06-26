@@ -11,7 +11,7 @@ from pathlib import Path
 from .exporters import to_bibtex, to_csv, to_json
 from .filters import filter_by_author, filter_by_issue_ids, filter_by_publication_date_range
 from .models import Article
-from .oaipmh import OAIPMHClient
+from .oaipmh import OAIPMHClient, _normalize_oai_date
 from .pdf import download_pdfs
 from .toc import scrape_issue_toc
 
@@ -72,6 +72,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument("-v", "--verbose", action="store_true", help="Saída verbosa")
     parser.add_argument("-q", "--quiet", action="store_true", help="Saída mínima")
+    parser.add_argument(
+        "--no-verify-ssl",
+        dest="no_verify_ssl",
+        action="store_true",
+        help="Desabilitar verificação de certificados SSL (para certificados expirados ou self-signed)",
+    )
     return parser
 
 
@@ -84,7 +90,12 @@ def main(args: Sequence[str] | None = None) -> int:
     from_date = _normalize_date(opts.from_date)
     until_date = _normalize_date(opts.until_date, is_until=True)
 
-    with OAIPMHClient(opts.url, delay=opts.delay, timeout=opts.timeout) as client:
+    with OAIPMHClient(
+        opts.url,
+        delay=opts.delay,
+        timeout=opts.timeout,
+        verify_ssl=not opts.no_verify_ssl,
+    ) as client:
         journal = client.identify()
         logger.info("Repositório: %s", journal.repository_name)
         logger.info("OAI endpoint: %s", journal.oai_base_url)
@@ -251,10 +262,14 @@ def _configure_logging(*, verbose: bool, quiet: bool) -> None:
 
 
 def _normalize_date(date_str: str | None, *, is_until: bool = False) -> str | None:
-    """Converte YYYY para YYYY-01-01 ou YYYY-12-31."""
-    if date_str and len(date_str) == 4 and date_str.isdigit():
-        return f"{date_str}-12-31" if is_until else f"{date_str}-01-01"
-    return date_str
+    """Converte YYYY para YYYY-01-01 ou YYYY-12-31.
+
+    Delega para ``_normalize_oai_date`` do módulo ``oaipmh`` para evitar
+    duplicação de lógica.
+    """
+    if date_str is None:
+        return None
+    return _normalize_oai_date(date_str, is_until=is_until)
 
 
 def _active_article_count(articles: Sequence[Article]) -> int:

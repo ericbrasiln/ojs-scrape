@@ -6,6 +6,11 @@ O formato segue a lógica de [Keep a Changelog](https://keepachangelog.com/), co
 
 ## [Unreleased]
 
+### Added
+
+- Flag `--no-verify-ssl` na CLI e parâmetro `verify_ssl` no construtor de `OAIPMHClient` para desabilitar verificação de certificados SSL. Necessário para servidores OJS com certificados expirados, self-signed ou com cadeia incompleta. Emite `UserWarning` quando ativado. Closes #9.
+- Normalização de datas `YYYY` → `YYYY-MM-DD` em `_record_params` (além da CLI), evitando `badArgument` em endpoints OAI-PMH que exigem formato completo.
+
 ### Documented
 
 - DOI Zenodo da versão `0.1.1` e DOI conceitual do projeto na citação, README e página inicial da documentação.
