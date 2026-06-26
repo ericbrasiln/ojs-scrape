@@ -211,6 +211,9 @@ ojs-scrape https://periodicos.ufba.br/index.php/afroasia \
 
 # Exportar mais de um formato ao mesmo tempo
 ojs-scrape <URL> --from 2024 --until 2025 --format json csv bibtex -o dados
+
+# Desabilitar verificação SSL (certificados expirados ou self-signed)
+ojs-scrape <URL> --from 2024 --until 2025 --no-verify-ssl -o dados
 ```
 
 `--format` aceita um ou mais formatos: `json`, `csv`, `bibtex`.
