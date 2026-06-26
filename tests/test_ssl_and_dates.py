@@ -61,7 +61,7 @@ def test_normalize_oai_date_full_date_unchanged() -> None:
 
 
 def test_normalize_oai_date_yyyy_mm_unchanged() -> None:
-    """YYYY-MM passa direto (formato válido em OAI-PMH)."""
+    """YYYY-MM passa inalterado (não é expandido pela função)."""
     assert _normalize_oai_date("2000-06") == "2000-06"
 
 

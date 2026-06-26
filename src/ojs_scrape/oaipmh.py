@@ -83,6 +83,14 @@ class OAIPMHClient:
                 "SSL certificate verification disabled — data integrity cannot be guaranteed.",
                 stacklevel=2,
             )
+            # Suppress repetitive urllib3 InsecureRequestWarning — we already
+            # emit our own warning in the constructor.
+            try:
+                from urllib3.exceptions import InsecureRequestWarning
+
+                warnings.filterwarnings("ignore", category=InsecureRequestWarning)
+            except ImportError:
+                pass
 
     def __enter__(self) -> OAIPMHClient:
         return self
@@ -294,10 +302,11 @@ def _record_params(
 
 
 def _normalize_oai_date(date_str: str, *, is_until: bool = False) -> str:
-    """Converte YYYY para YYYY-01-01 ou YYYY-12-31.
+    """Converte YYYY para YYYY-01-01 (from) ou YYYY-12-31 (until).
 
-    OAI-PMH exige formato YYYY-MM-DD (ou YYYY-MM, ou YYYY).
-    Apenas YYYY é ambíguo — alguns servidores rejeitam com badArgument.
+    Muitos endpoints OAI-PMH exigem formato YYYY-MM-DD e rejeitam YYYY com
+    ``badArgument``. Esta função expande anos de 4 dígitos para o formato
+    completo. Outros formatos (YYYY-MM-DD, YYYY-MM) passam inalterados.
     """
     if date_str and len(date_str) == 4 and date_str.isdigit():
         return f"{date_str}-12-31" if is_until else f"{date_str}-01-01"
