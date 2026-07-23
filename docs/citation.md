@@ -9,7 +9,7 @@ O repositório inclui um arquivo [`CITATION.cff`](https://github.com/ericbrasiln
 ## Citação recomendada
 
 ```text
-BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Versão 0.1.2. 2026. Software. Disponível em: https://ericbrasil.com.br/ojs-scrape.
+BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Versão 0.1.2. 2026. Software. DOI: 10.5281/zenodo.21510820. Disponível em: https://ericbrasil.com.br/ojs-scrape.
 ```
 
 ## BibTeX
@@ -20,6 +20,7 @@ BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Ve
   title = {OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH},
   version = {0.1.2},
   year = {2026},
+  doi = {10.5281/zenodo.21510820},
   url = {https://ericbrasil.com.br/ojs-scrape},
   license = {GPL-3.0-only}
 }
@@ -28,11 +29,17 @@ BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Ve
 ## CFF
 
 O conteúdo canônico de citação está em `CITATION.cff`.
-O DOI específico de uma versão é registrado depois que o Zenodo arquiva a respectiva release.
+Ele registra o DOI da versão arquivada no Zenodo.
 
 ## Zenodo
 
 O repositório está sincronizado com o Zenodo para arquivar releases.
+
+DOI da versão `0.1.2`:
+
+```text
+10.5281/zenodo.21510820
+```
 
 DOI da versão `0.1.1`:
 
@@ -58,4 +65,4 @@ O arquivo `.zenodo.json` define os metadados usados pelo Zenodo:
 - palavras-chave;
 - relações com GitHub, PyPI e documentação pública.
 
-Os DOIs acima foram copiados do registro efetivamente criado pelo Zenodo para a release `v0.1.1`.
+Os DOIs acima foram copiados dos registros efetivamente criados pelo Zenodo para as releases `v0.1.1` e `v0.1.2`.
