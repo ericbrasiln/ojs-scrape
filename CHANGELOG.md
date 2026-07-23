@@ -6,6 +6,8 @@ O formato segue a lógica de [Keep a Changelog](https://keepachangelog.com/), co
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-07-23
+
 ### Added
 
 - Flag `--no-verify-ssl` na CLI e parâmetro `verify_ssl` no construtor de `OAIPMHClient` para desabilitar verificação de certificados SSL. Necessário para servidores OJS com certificados expirados, self-signed ou com cadeia incompleta. Emite `UserWarning` quando ativado. Closes #9.

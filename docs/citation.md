@@ -9,7 +9,7 @@ O repositório inclui um arquivo [`CITATION.cff`](https://github.com/ericbrasiln
 ## Citação recomendada
 
 ```text
-BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Versão 0.1.1. 2026. Software. DOI: 10.5281/zenodo.20470889. Disponível em: https://ericbrasil.com.br/ojs-scrape.
+BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Versão 0.1.2. 2026. Software. Disponível em: https://ericbrasil.com.br/ojs-scrape.
 ```
 
 ## BibTeX
@@ -18,9 +18,8 @@ BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Ve
 @software{brasil_ojs_scrape_2026,
   author = {Brasil, Eric},
   title = {OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH},
-  version = {0.1.1},
+  version = {0.1.2},
   year = {2026},
-  doi = {10.5281/zenodo.20470889},
   url = {https://ericbrasil.com.br/ojs-scrape},
   license = {GPL-3.0-only}
 }
@@ -29,7 +28,7 @@ BRASIL, Eric. OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH. Ve
 ## CFF
 
 O conteúdo canônico de citação está em `CITATION.cff`.
-Ele registra o DOI da versão arquivada no Zenodo.
+O DOI específico de uma versão é registrado depois que o Zenodo arquiva a respectiva release.
 
 ## Zenodo
 
