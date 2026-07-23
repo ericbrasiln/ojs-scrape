@@ -1,9 +1,8 @@
 cff-version: 1.2.0
 message: "Se você usar o ojs-scrape em pesquisa, ensino, desenvolvimento ou análise institucional, cite este software conforme indicado abaixo."
 title: "OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH"
-version: "0.1.1"
-date-released: 2026-05-31
-doi: 10.5281/zenodo.20470889
+version: "0.1.2"
+date-released: 2026-07-23
 type: software
 authors:
   - family-names: "Brasil"
@@ -26,7 +25,6 @@ preferred-citation:
     - family-names: "Brasil"
       given-names: "Eric"
   title: "OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH"
-  version: "0.1.1"
-  doi: 10.5281/zenodo.20470889
+  version: "0.1.2"
   year: 2026
   url: "https://ericbrasil.com.br/ojs-scrape"
