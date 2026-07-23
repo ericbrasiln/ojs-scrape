@@ -3,6 +3,7 @@ message: "Se você usar o ojs-scrape em pesquisa, ensino, desenvolvimento ou an�
 title: "OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH"
 version: "0.1.2"
 date-released: 2026-07-23
+doi: 10.5281/zenodo.21510820
 type: software
 authors:
   - family-names: "Brasil"
@@ -26,5 +27,6 @@ preferred-citation:
       given-names: "Eric"
   title: "OJS-Scrape: coleta de metadados de periódicos OJS via OAI-PMH"
   version: "0.1.2"
+  doi: 10.5281/zenodo.21510820
   year: 2026
   url: "https://ericbrasil.com.br/ojs-scrape"

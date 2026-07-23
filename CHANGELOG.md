@@ -6,6 +6,10 @@ O formato segue a lógica de [Keep a Changelog](https://keepachangelog.com/), co
 
 ## [Unreleased]
 
+### Documented
+
+- DOI Zenodo da versão `0.1.2` nos metadados e na documentação de citação.
+
 ## [0.1.2] - 2026-07-23
 
 ### Added
